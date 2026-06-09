@@ -1,0 +1,176 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-soft: 0 1px 2px oklch(0.22 0.015 250 / 0.04), 0 8px 24px oklch(0.22 0.015 250 / 0.06);
+  --shadow-glow: 0 30px 80px -20px oklch(0.68 0.15 45 / 0.35);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Warm editorial palette — cream + ink + terracotta */
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.22 0.015 250);
+  --ink: oklch(0.22 0.015 250);
+  --surface: oklch(1 0 0);
+  --surface-muted: oklch(0.93 0.01 80);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.015 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.015 250);
+
+  --primary: oklch(0.22 0.015 250);
+  --primary-foreground: oklch(0.975 0.012 85);
+
+  --secondary: oklch(0.93 0.01 80);
+  --secondary-foreground: oklch(0.22 0.015 250);
+
+  --muted: oklch(0.55 0.012 250);
+  --muted-foreground: oklch(0.55 0.012 250);
+
+  --accent: oklch(0.68 0.15 45);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(0.22 0.015 250 / 0.08);
+  --input: oklch(0.22 0.015 250 / 0.12);
+  --ring: oklch(0.68 0.15 45);
+
+  --chart-1: oklch(0.68 0.15 45);
+  --chart-2: oklch(0.55 0.1 220);
+  --chart-3: oklch(0.7 0.12 150);
+  --chart-4: oklch(0.6 0.18 320);
+  --chart-5: oklch(0.45 0.1 60);
+}
+
+.dark {
+  --background: oklch(0.18 0.015 250);
+  --foreground: oklch(0.975 0.012 85);
+  --ink: oklch(0.975 0.012 85);
+  --surface: oklch(0.22 0.015 250);
+  --surface-muted: oklch(0.26 0.015 250);
+  --card: oklch(0.22 0.015 250);
+  --card-foreground: oklch(0.975 0.012 85);
+  --popover: oklch(0.22 0.015 250);
+  --popover-foreground: oklch(0.975 0.012 85);
+  --primary: oklch(0.975 0.012 85);
+  --primary-foreground: oklch(0.22 0.015 250);
+  --secondary: oklch(0.26 0.015 250);
+  --secondary-foreground: oklch(0.975 0.012 85);
+  --muted: oklch(0.7 0.012 250);
+  --muted-foreground: oklch(0.7 0.012 250);
+  --accent: oklch(0.72 0.16 45);
+  --accent-foreground: oklch(0.18 0.015 250);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.72 0.16 45);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  .font-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .font-mono-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}

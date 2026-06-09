@@ -1,0 +1,12 @@
+export { Nav } from "./Nav";
+export { Hero } from "./Hero";
+export { Logos } from "./Logos";
+export { Services } from "./Services";
+export { FeaturedWork } from "./FeaturedWork";
+export { WhyUs } from "./WhyUs";
+export { Process } from "./Process";
+export { Testimonials } from "./Testimonials";
+export { FAQSection } from "./FAQSection";
+export { FinalCTA } from "./FinalCTA";
+export { Footer } from "./Footer";
+export { Shop } from "./Shop";
